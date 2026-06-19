@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-playfair: "Playfair Display", serif;
+  --font-inter: "Inter", sans-serif;
+}
+
+* {
+  scroll-behavior: smooth;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: #f6eee2;
+  color: #593527;
+  font-feature-settings: "kern", "liga";
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background-color: #ca908c;
+  color: #fff;
+}
+
+/* Slim, brand-toned scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #f6eee2;
+}
+::-webkit-scrollbar-thumb {
+  background: #c5b09e;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #92766d;
+}
+
+/* Visible, brand-toned focus ring for keyboard navigation */
+:focus-visible {
+  outline: 2px solid #604238;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@layer utilities {
+  .container-boutique {
+    @apply mx-auto w-full max-w-8xl px-6 sm:px-10 lg:px-16;
+  }
+
+  .eyebrow {
+    @apply font-body text-[11px] sm:text-xs uppercase tracking-widest2 text-taupe;
+  }
+
+  .glass {
+    background: rgba(246, 238, 226, 0.72);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+
+  .glass-dark {
+    background: rgba(89, 53, 39, 0.55);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+
+  .text-stroke-cream {
+    -webkit-text-stroke: 1px #f6eee2;
+    color: transparent;
+  }
+
+  .bg-grain {
+    background-image: radial-gradient(
+        rgba(89, 53, 39, 0.045) 1px,
+        transparent 1px
+      ),
+      radial-gradient(rgba(89, 53, 39, 0.03) 1px, transparent 1px);
+    background-size: 3px 3px, 7px 7px;
+    background-position: 0 0, 1.5px 1.5px;
+  }
+
+  .mask-fade-b {
+    mask-image: linear-gradient(to bottom, black 78%, transparent 100%);
+  }
+}
